@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USA Grant Opportunities</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a4f8c;
+            --secondary: #e63946;
+            --accent: #2a9d8f;
+            --light: #f1faee;
+            --dark: #1d3557;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        h1, h2, h3, h4 {
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn-secondary {
+            background: var(--accent);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(rgba(29, 53, 87, 0.9), rgba(29, 53, 87, 0.9)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background-color: white;
+            padding: 80px 0;
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+        
+        .hero-text {
+            flex: 1;
+        }
+        
+        .hero-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Grant Categories */
+        .categories {
+            background-color: #f8f9fa;
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .category-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .category-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .category-card:hover .category-img img {
+            transform: scale(1.1);
+        }
+        
+        .category-content {
+            padding: 25px;
+        }
+        
+        /* How It Works */
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            line-height: 50px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        /* Featured Grants */
+        .grants-slider {
+            position: relative;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+        
+        .grants-container {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .grant-card {
+            min-width: 100%;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .grant-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .grant-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .grant-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .grant-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .grant-tag {
+            background: var(--light);
+            color: var(--dark);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        .grant-amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 10px 0;
+        }
+        
+        .grant-content .btn {
+            margin-top: auto;
+            align-self: flex-start;
+        }
+        
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            gap: 10px;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .slider-dot.active {
+            background: var(--primary);
+        }
+        
+        /* Resources */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .resource-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .resource-content {
+            padding: 25px;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background: linear-gradient(rgba(29, 53, 87, 0.9), rgba(29, 53, 87, 0.9)), url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .testimonials h2, .testimonials p {
+            color: white;
+        }
+        
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .testimonial-container {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .testimonial {
+            min-width: 100%;
+            padding: 30px;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+        }
+        
+        /* FAQ */
+        .faq-item {
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        
+        .faq-question {
+            background: white;
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+        
+        .faq-answer {
+            background: #f8f9fa;
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 20px;
+            max-height: 500px;
+        }
+        
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .cta h2, .cta p {
+            color: white;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .cta .btn {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .cta .btn:hover {
+            background: var(--light);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 70px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            color: white;
+            transition: background 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .steps {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">(AGENT) MICHEAL JONES</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#categories">Grant Categories</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#featured">Featured Grants</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="https://wa.me/+17124170015" class="btn">Apply Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header id="home">
+        <div class="container">
+            <h1>Unlock Federal Funding Opportunities</h1>
+            <p>Discover and apply for thousands of grants offered by the U.S. government to support your business, education, research, and community projects.</p>
+            <a href="#categories" class="btn">Explore Grants</a>
+            <a href="#how-it-works" class="btn btn-secondary">How It Works</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h2>Your Gateway to Federal Funding</h2>
+                <p>The U.S. government offers billions of dollars in grants each year to individuals, businesses, nonprofits, and state and local governments. These grants support a wide range of projects and initiatives that benefit the public.</p>
+                <p>Our platform simplifies the process of finding and applying for these opportunities, connecting you with the funding you need to turn your ideas into reality.</p>
+                <a href="#featured" class="btn">View Featured Grants</a>
+            </div>
+            <div class="hero-image">
+                <img src="img/WhatsApp Image 2025-09-30 at 17.26.13_7bbd2700.jpg" alt="Grant Funding">
+            </div>
+        </div>
+    </section>
+
+    <!-- Grant Categories -->
+    <section id="categories" class="categories">
+        <div class="container">
+            <h2 class="section-title">Grant Categories</h2>
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src="img/download (2).jpg" alt="Business Grants">
+                    </div>
+                    <div class="category-content">
+                        <h3>Business & Entrepreneurship</h3>
+                        <p>Funding for small businesses, startups, and entrepreneurs to foster innovation and economic growth.</p>
+                        <a href="business.html" class="btn">Explore</a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src="img/School Hampshire setting.jpg" alt="Education Grants">
+                    </div>
+                    <div class="category-content">
+                        <h3>Education & Research</h3>
+                        <p>Grants for students, educators, and researchers to advance knowledge and improve educational outcomes.</p>
+                        <a href="Eeducation.html" class="btn">Explore</a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Healthcare Grants">
+                    </div>
+                    <div class="category-content">
+                        <h3>Healthcare & Medicine</h3>
+                        <p>Funding for medical research, healthcare services, and public health initiatives.</p>
+                        <a href="healthcare.html" class="btn">Explore</a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Community Development Grants">
+                    </div>
+                    <div class="category-content">
+                        <h3>Community Development</h3>
+                        <p>Grants to support local communities, infrastructure projects, and social services.</p>
+                        <a href="community.html" class="btn">Explore</a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Arts & Culture Grants">
+                    </div>
+                    <div class="category-content">
+                        <h3>Arts & Culture</h3>
+                        <p>Funding for artists, cultural organizations, and projects that enrich our cultural landscape.</p>
+                        <a href="arts.html" class="btn">Explore</a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src="img/Gartner's 2025 Tech Trends_ Your Guide to the Future.jpg" alt="Environment Grants">
+                    </div>
+                    <div class="category-content">
+                        <h3>Environment & Energy</h3>
+                        <p>Grants for environmental conservation, renewable energy, and sustainability projects.</p>
+                        <a href="environment.html" class="btn">Explore</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Search & Discover</h3>
+                    <p>Use our comprehensive database to find grants that match your needs and eligibility criteria.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Review Requirements</h3>
+                    <p>Carefully read the grant guidelines, eligibility requirements, and application deadlines.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Prepare Your Application</h3>
+                    <p>Gather necessary documents and craft a compelling proposal that addresses the grant criteria.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Submit & Follow Up</h3>
+                    <p>Submit your application before the deadline and track its status through our portal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Grants -->
+    <section id="featured" class="featured-grants">
+        <div class="container">
+            <h2 class="section-title">Featured Grants</h2>
+            <div class="grants-slider">
+                <div class="grants-container">
+                    <div class="grant-card">
+                        <div class="grant-img">
+                            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Small Business Innovation Research Grant">
+                        </div>
+                        <div class="grant-content">
+                            <h3>Small Business Innovation Research (SBIR)</h3>
+                            <div class="grant-tags">
+                                <span class="grant-tag">Business</span>
+                                <span class="grant-tag">Technology</span>
+                                <span class="grant-tag">Research</span>
+                            </div>
+                            <p>The SBIR program encourages domestic small businesses to engage in Federal Research/Research and Development with the potential for commercialization.</p>
+                            <div class="grant-amount">Up to $1,000,000</div>
+                            <a href="https://wa.me/+17124170015" class="btn">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-nav">
+                    <div class="slider-dot active"></div>
+                    <div class="slider-dot"></div>
+                    <div class="slider-dot"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources -->
+    <section id="resources" class="resources">
+        <div class="container">
+            <h2 class="section-title">Grant Resources</h2>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-content">
+                        <h3>Application Guide</h3>
+                        <p>Step-by-step instructions for preparing a successful grant application, including tips from experts.</p>
+                        <a href="#" class="btn">Download</a>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-content">
+                        <h3>Budget Template</h3>
+                        <p>A customizable budget template to help you accurately estimate project costs and funding needs.</p>
+                        <a href="#" class="btn">Download</a>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-content">
+                        <h3>Success Stories</h3>
+                        <p>Read about organizations and individuals who successfully secured funding for their projects.</p>
+                        <a href="#" class="btn">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Success Stories</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial-container">
+                    <div class="testimonial">
+                        <p class="testimonial-text">"Thanks to the SBIR grant we received, our small tech startup was able to develop a prototype that attracted additional venture capital. The grant process was challenging but ultimately transformative for our company."</p>
+                        <p class="testimonial-author">- Sarah Johnson, CEO of TechSolutions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Who is eligible for federal grants?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Eligibility varies by grant program. Generally, applicants can include state and local governments, educational institutions, nonprofit organizations, for-profit businesses, and individuals. Each grant announcement specifies eligibility requirements.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How competitive is the grant application process?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Grant competitions can be highly competitive, with many applicants vying for limited funding. Success rates vary by program, but well-prepared applications that clearly address the grant criteria have the best chance of being funded.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What is the typical timeline from application to award?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The timeline varies significantly by agency and program. It can range from a few months to over a year. Most agencies publish estimated review timelines in their grant announcements.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Can I apply for multiple grants at the same time?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, you can apply for multiple grants simultaneously, as long as you meet the eligibility criteria for each. However, be sure you have the capacity to manage multiple applications and potential awards.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Find Your Grant Opportunity?</h2>
+            <p>Join thousands of successful applicants who have secured funding through our platform.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn">Create Account</a>
+                <a href="#" class="btn">Browse Grants</a>
+                <a href="#" class="btn">Schedule Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>MICHEAL JONES</h3>
+                    <p>Your trusted partner in navigating the complex world of federal funding opportunities.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#categories">Grant Categories</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#featured">Featured Grants</a></li>
+                        <li><a href="#resources">Resources</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li>Email: grantusa918@gmail.com</li>
+                        <li>Phone: +1 (712) 417-0015</li>
+                        <li>Address: 1755 Grant St, Concord, CA 94520, United States</li>
+                        <a href="https://www.bing.com/ck/a?!&&p=be4802edca35b9a465fb73ec13767bd290f3b60efabb018e37188479b79b59ffJmltdHM9MTc1OTE5MDQwMA&ptn=3&ver=2&hsh=4&fclid=32641b46-cd73-6fee-3380-0d16cc6e6e10&u=a1L21hcHM_Jm1lcGk9NTd-fkVtYmVkZGVkfkxhcmdlTWFwTGluayZ0eT0xOCZxPTE3NTUlMjBHcmFudCUyMFN0JTJDJTIwQ29uY29yZCUyQyUyMENBJTIwOTQ1MjAlMkMlMjBVbml0ZWQlMjBTdGF0ZXMmcHBvaXM9MzcuOTc1NDMzXy0xMjIuMDMyNl8xNzU1JTIwR3JhbnQlMjBTdCUyQyUyMENvbmNvcmQlMkMlMjBDQSUyMDk0NTIwJTJDJTIwVW5pdGVkJTIwU3RhdGVzX34mY3A9MzcuOTc1NDMzfi0xMjIuMDMyNiZ2PTImc1Y9MSZGT1JNPU1JUkUmcXB2dD0xNzU1K0dyYW50K1N0JTJjK0NvbmNvcmQlMmMrQ0ErOTQ1MjAlMmMrVW5pdGVkK1N0YXRlcytzaG93K2luK21hcA" class="btn" style="margin-top: 10px;">Address</a>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to receive updates on new grant opportunities and application tips.</p>
+                    <form>
+                        <input type="email" placeholder="Your email address" style="padding: 10px; width: 100%; margin-bottom: 10px; border-radius: 5px; border: none;">
+                        <button type="submit" class="btn" style="width: 100%;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2022 Micheal Jones Opportunities. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                faqItem.classList.toggle('active');
+                
+                // Toggle plus/minus icon
+                const icon = question.querySelector('span:last-child');
+                icon.textContent = faqItem.classList.contains('active') ? '-' : '+';
+            });
+        });
+
+        // Simple Grant Slider
+        const sliderDots = document.querySelectorAll('.slider-dot');
+        const grantsContainer = document.querySelector('.grants-container');
+        
+        sliderDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                // Update active dot
+                sliderDots.forEach(d => d.classList.remove('active'));
+                dot.classList.add('active');
+                
+                // Move slider
+                grantsContainer.style.transform = `translateX(-${index * 100}%)`;
+            });
+        });
+
+        // Sticky Navigation
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            } else {
+                nav.style.boxShadow = 'none';
+            }
+        });
+
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

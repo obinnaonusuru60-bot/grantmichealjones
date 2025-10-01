@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arts & Culture Grants | USAGrants</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a4f8c;
+            --secondary: #e63946;
+            --accent: #2a9d8f;
+            --light: #f1faee;
+            --dark: #1d3557;
+            --gray: #6c757d;
+            --light-gray: #f8f9fa;
+            --arts: #9d4edd;
+            --culture: #f72585;
+            --creative: #4361ee;
+        }
+
+        body {
+            background-color: var(--light);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--arts);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--culture);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-secondary {
+            background: var(--culture);
+        }
+
+        .btn-secondary:hover {
+            background: var(--arts);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(rgba(157, 78, 221, 0.85), rgba(247, 37, 133, 0.85)), url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--arts);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--arts);
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: white;
+            padding: 80px 0;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, var(--arts), var(--culture));
+            color: white;
+            text-align: center;
+        }
+
+        .stats h2, .stats p {
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .stat-item {
+            padding: 30px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stat-text {
+            font-size: 1.1rem;
+        }
+
+        /* Grant Programs */
+        .programs {
+            background-color: var(--light-gray);
+        }
+
+        .program-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            background: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .tab-btn.active {
+            background: var(--arts);
+            color: white;
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: #e9ecef;
+        }
+
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .program-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            display: none;
+        }
+
+        .program-card.active {
+            display: block;
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .program-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .program-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .program-card:hover .program-img img {
+            transform: scale(1.1);
+        }
+
+        .program-content {
+            padding: 25px;
+        }
+
+        .program-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .program-tag {
+            background: var(--light);
+            color: var(--dark);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .program-tag.arts {
+            background: rgba(157, 78, 221, 0.1);
+            color: var(--arts);
+        }
+
+        .program-tag.culture {
+            background: rgba(247, 37, 133, 0.1);
+            color: var(--culture);
+        }
+
+        .program-amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 10px 0;
+        }
+
+        /* Success Stories */
+        .stories-slider {
+            position: relative;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+
+        .stories-container {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .story-card {
+            min-width: 100%;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+        }
+
+        .story-img {
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .story-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .story-content {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .story-quote {
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .story-quote:before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--light);
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            z-index: -1;
+        }
+
+        .story-author {
+            font-weight: 600;
+            color: var(--arts);
+        }
+
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            gap: 10px;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .slider-dot.active {
+            background: var(--arts);
+        }
+
+        /* Eligibility */
+        .eligibility {
+            background-color: var(--light-gray);
+        }
+
+        .eligibility-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .eligibility-item {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .eligibility-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .eligibility-icon {
+            font-size: 2.5rem;
+            color: var(--arts);
+            margin-bottom: 20px;
+        }
+
+        /* Application Process */
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .step:not(:last-child):after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -30px;
+            width: 30px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: var(--arts);
+            color: white;
+            border-radius: 50%;
+            line-height: 50px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        /* Resources */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .resource-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .resource-content {
+            padding: 25px;
+        }
+
+        .resource-icon {
+            font-size: 2rem;
+            color: var(--arts);
+            margin-bottom: 15px;
+        }
+
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, var(--arts), var(--culture));
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .cta h2, .cta p {
+            color: white;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .cta .btn {
+            background: white;
+            color: var(--arts);
+        }
+
+        .cta .btn:hover {
+            background: var(--light);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 70px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            color: white;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--arts);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .story-card {
+                flex-direction: column;
+            }
+            
+            .step:not(:last-child):after {
+                display: none;
+            }
+            
+            .program-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">USAGrants</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#programs">Grant Programs</a></li>
+                <li><a href="#stories">Success Stories</a></li>
+                <li><a href="#eligibility">Eligibility</a></li>
+                <li><a href="#process">Application Process</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="https://wa.me/+17124170015" class="btn">Apply Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header id="home">
+        <div class="container">
+            <h1>Fueling Creative Expression</h1>
+            <p>Discover federal grants designed to support artists, cultural organizations, and creative projects that enrich our cultural landscape.</p>
+            <a href="#programs" class="btn">Explore Arts Grants</a>
+            <a href="#eligibility" class="btn btn-secondary">Check Eligibility</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h2>Nurturing America's Creative Spirit</h2>
+                <p>The U.S. government invests in arts and culture through various grant programs that support individual artists, cultural organizations, and community arts initiatives. These funds help preserve our cultural heritage while fostering innovation and creative expression.</p>
+                <p>Whether you're an individual artist pursuing your craft, a cultural organization preserving traditions, or a community group bringing arts to underserved populations, federal grants can provide the resources you need to enrich our cultural landscape.</p>
+                <a href="#programs" class="btn">View Arts & Culture Grant Programs</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Arts and Culture">
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <h2 class="section-title">Arts & Culture Grants by the Numbers</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">$1m+</div>
+                    <div class="stat-text">Invested in Arts Annually</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">25,000+</div>
+                    <div class="stat-text">Artists & Organizations Supported</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">68%</div>
+                    <div class="stat-text">Success Rate for Qualified Applications</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-text">Active Arts & Culture Programs</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grant Programs -->
+    <section id="programs" class="programs">
+        <div class="container">
+            <h2 class="section-title">Arts & Culture Grant Programs</h2>
+            
+            <div class="program-tabs">
+                <button class="tab-btn active" data-tab="all">All Programs</button>
+                <button class="tab-btn" data-tab="visual">Visual Arts</button>
+                <button class="tab-btn" data-tab="performing">Performing Arts</button>
+                <button class="tab-btn" data-tab="heritage">Cultural Heritage</button>
+            </div>
+            
+            <div class="program-grid">
+                <!-- Visual Arts Grants -->
+                <div class="program-card active" data-category="visual">
+                    <div class="program-img">
+                        <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Visual Arts Grants">
+                    </div>
+                    <div class="program-content">
+                        <h3>National Endowment for the Arts Grants</h3>
+                        <div class="program-tags">
+                            <span class="program-tag arts">Visual Arts</span>
+                            <span class="program-tag">Individual Artists</span>
+                            <span class="program-tag">Organizations</span>
+                        </div>
+                        <p>Supports artistic excellence, creativity, and innovation for the benefit of individuals and communities through project-based funding.</p>
+                        <div class="program-amount">Up to $100,000</div>
+                        <a href="https://wa.me/+17124170015" class="btn">Learn More</a>
+                    </div>
+                </div>
+                
+                <div class="program-card active" data-category="visual">
+                    <div class="program-img">
+                        <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Artist Fellowships">
+                    </div>
+                    <div class="program-content">
+                        <h3>Artist Fellowships</h3>
+                        <div class="program-tags">
+                            <span class="program-tag arts">Visual Arts</span>
+                            <span class="program-tag">Individual Artists</span>
+                            <span class="program-tag">Fellowships</span>
+                        </div>
+                        <p>Provides direct support to artists to create work, improve their skills, or advance their careers through unrestricted financial awards.</p>
+                        <div class="program-amount">$25,000 - $50,000</div>
+                        <a href="https://wa.me/+17124170015" class="btn">Learn More</a>
+                    </div>
+                </div>
+                
+                <!-- Performing Arts Grants -->
+                <div class="program-card active" data-category="performing">
+                    <div class="program-img">
+                        <img src="https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Performing Arts Grants">
+                    </div>
+                    <div class="program-content">
+                        <h3>Performing Arts Grants</h3>
+                        <div class="program-tags">
+                            <span class="program-tag culture">Performing Arts</span>
+                            <span class="program-tag">Theater</span>
+                            <span class="program-tag">Music</span>
+                        </div>
+                        <p>Supports theater, dance, music, and opera companies in creating and presenting new works and reaching broader audiences.</p>
+                        <div class="program-amount">Up to $150,000</div>
+                        <a href="https://wa.me/+17124170015" class="btn">Learn More</a>
+                    </div>
+                </div>
+                
+                <div class="program-card active" data-category="performing">
+                    <div class="program-img">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Music Grants">
+                    </div>
+                    <div class="program-content">
+                        <h3>Music Commissioning Program</h3>
+                        <div class="program-tags">
+                            <span class="program-tag culture">Performing Arts</span>
+                            <span class="program-tag">Music</span>
+                            <span class="program-tag">Composition</span>
+                        </div>
+                        <p>Funds the creation and premiere of new musical works by American composers, supporting both emerging and established artists.</p>
+                        <div class="program-amount">Up to $75,000</div>
+                        <a href="https://wa.me/+17124170015" class="btn">Learn More</a>
+                    </div>
+                </div>
+                
+                <!-- Cultural Heritage Grants -->
+                <div class="program-card active" data-category="heritage">
+                    <div class="program-img">
+                        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Cultural Heritage Grants">
+                    </div>
+                    <div class="program-content">
+                        <h3>Cultural Heritage Preservation</h3>
+                        <div class="program-tags">
+                            <span class="program-tag arts">Cultural Heritage</span>
+                            <span class="program-tag">Preservation</span>
+                            <span class="program-tag">Museums</span>
+                        </div>
+                        <p>Supports the preservation of cultural heritage through conservation of collections, historic sites, and traditional arts.</p>
+                        <div class="program-amount">Up to $500,000</div>
+                        <a href="https://wa.me/+17124170015" class="btn">Learn More</a>
+                    </div>
+                </div>
+                
+                <div class="program-card active" data-category="heritage">
+                    <div class="program-img">
+                        <img src="img/Robin Moline_ Pecan Farm Orchard.jpg" alt="Folk Arts Grants">
+                    </div>
+                    <div class="program-content">
+                        <h3>Folk & Traditional Arts Program</h3>
+                        <div class="program-tags">
+                            <span class="program-tag arts">Cultural Heritage</span>
+                            <span class="program-tag">Folk Arts</span>
+                            <span class="program-tag">Traditional</span>
+                        </div>
+                        <p>Supports the practice and preservation of diverse folk and traditional arts forms across American communities.</p>
+                        <div class="program-amount">Up to $50,000</div>
+                        <a href="https://wa.me/+17124170015" class="btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories -->
+    <section id="stories" class="success-stories">
+        <div class="container">
+            <h2 class="section-title">Arts & Culture Success Stories</h2>
+            <div class="stories-slider">
+                <div class="stories-container">
+                    <div class="story-card">
+                        <div class="story-img">
+                            <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Artist Success Story">
+                        </div>
+                        <div class="story-content">
+                            <p class="story-quote">"The NEA grant allowed me to create my most ambitious installation to date. The $50,000 award funded materials, studio space, and a public exhibition that reached over 10,000 visitors. This recognition opened doors to gallery representation and international exhibitions."</p>
+                            <p class="story-author">-Agent Micheal Jones, Visual Artist</p>
+                            <p><strong>Grant Received:</strong> $50,000 NEA Visual Arts Grant</p>
+                            <p><strong>Result:</strong> Major installation, 10,000+ visitors, international recognition</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-nav">
+                    <div class="slider-dot active"></div>
+                    <div class="slider-dot"></div>
+                    <div class="slider-dot"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eligibility -->
+    <section id="eligibility" class="eligibility">
+        <div class="container">
+            <h2 class="section-title">Who Is Eligible?</h2>
+            <div class="eligibility-grid">
+                <div class="eligibility-item">
+                    <div class="eligibility-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Individual Artists</h3>
+                    <p>Visual artists, performers, writers, and creators working in any artistic discipline.</p>
+                </div>
+                <div class="eligibility-item">
+                    <div class="eligibility-icon">
+                        <i class="fas fa-theater-masks"></i>
+                    </div>
+                    <h3>Arts Organizations</h3>
+                    <p>Nonprofit arts organizations, theaters, museums, galleries, and cultural centers.</p>
+                </div>
+                <div class="eligibility-item">
+                    <div class="eligibility-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Community Groups</h3>
+                    <p>Community-based organizations bringing arts programming to local populations.</p>
+                </div>
+                <div class="eligibility-item">
+                    <div class="eligibility-icon">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <h3>Cultural Institutions</h3>
+                    <p>Museums, historical societies, libraries, and other cultural heritage organizations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Process -->
+    <section id="process" class="application-process">
+        <div class="container">
+            <h2 class="section-title">How to Apply for Arts Grants</h2>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Identify Opportunities</h3>
+                    <p>Search our database for arts and culture grants matching your artistic discipline and project type.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Review Requirements</h3>
+                    <p>Carefully examine eligibility criteria, application guidelines, and submission deadlines.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Prepare Application</h3>
+                    <p>Develop your artistic statement, project proposal, gather work samples, and complete required forms.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Submit & Track</h3>
+                    <p>Submit your application before the deadline and monitor its status through our portal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources -->
+    <section id="resources" class="resources">
+        <div class="container">
+            <h2 class="section-title">Arts & Culture Resources</h2>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-content">
+                        <div class="resource-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h3>Grant Writing Guide</h3>
+                        <p>Comprehensive guide to writing successful arts and culture grant proposals.</p>
+                        <a href="#" class="btn">Download</a>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-content">
+                        <div class="resource-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h3>Budget Template</h3>
+                        <p>Specialized budget worksheet for arts projects and cultural programs.</p>
+                        <a href="#" class="btn">Download</a>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-content">
+                        <div class="resource-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h3>Application Webinar</h3>
+                        <p>Step-by-step video guide to completing arts and culture grant applications.</p>
+                        <a href="#" class="btn">Watch Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="apply" class="cta">
+        <div class="container">
+            <h2>Ready to Fuel Your Creative Vision?</h2>
+            <p>Join thousands of artists, cultural organizations, and creative professionals who have successfully secured funding through our platform.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn">Start Your Application</a>
+                <a href="#" class="btn">Find Grant Opportunities</a>
+                <a href="#" class="btn">Download Resources</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>USAGrants</h3>
+                    <p>Your trusted partner in navigating federal funding opportunities for arts and culture.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Arts & Culture Grants</h3>
+                    <ul class="footer-links">
+                        <li><a href="#programs">Grant Programs</a></li>
+                        <li><a href="#stories">Success Stories</a></li>
+                        <li><a href="#eligibility">Eligibility</a></li>
+                        <li><a href="#process">Application Process</a></li>
+                        <li><a href="#resources">Resources</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> grantusa918@gmail.com</li>
+                        <li><i class="fas fa-phone"></i> (712) 417-0015</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 1755 Grant St, Concord, CA 94520, United States</li>
+                        <a href="#" class="btn" style="margin-top: 10px;">Address</a>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe for updates on new arts and culture grant opportunities.</p>
+                    <form>
+                        <input type="email" placeholder="Your email address" style="padding: 10px; width: 100%; margin-bottom: 10px; border-radius: 5px; border: none;">
+                        <button type="submit" class="btn" style="width: 100%;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2022 USA Grant Opportunities - Arts & Culture. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab Functionality
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const programCards = document.querySelectorAll('.program-card');
+        
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active tab
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const category = btn.getAttribute('data-tab');
+                
+                // Show/hide programs based on category
+                programCards.forEach(card => {
+                    if (category === 'all') {
+                        card.classList.add('active');
+                    } else {
+                        if (card.getAttribute('data-category') === category) {
+                            card.classList.add('active');
+                        } else {
+                            card.classList.remove('active');
+                        }
+                    }
+                });
+            });
+        });
+
+        // Simple Slider
+        const sliderDots = document.querySelectorAll('.slider-dot');
+        const storiesContainer = document.querySelector('.stories-container');
+        
+        sliderDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                // Update active dot
+                sliderDots.forEach(d => d.classList.remove('active'));
+                dot.classList.add('active');
+                
+                // Move slider
+                storiesContainer.style.transform = `translateX(-${index * 100}%)`;
+            });
+        });
+
+        // Sticky Navigation
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            } else {
+                nav.style.boxShadow = 'none';
+            }
+        });
+
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
